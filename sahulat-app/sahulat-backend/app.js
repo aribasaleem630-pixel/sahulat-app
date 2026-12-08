@@ -11,11 +11,18 @@ import adminRoutes from "./routes/adminRoutes.js";
 
 const app = express();
 
-const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
-  .split(",")
-  .map((s) => s.trim().replace(/\/$/, ""));
+// Yahan humne aapke frontend (Vercel) ka link add kar diya hai
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://sahulat-app-pei.vercel.app",
+  "https://sahulat-app-pei.vercel.app/"
+];
 
-app.use(cors({ origin: allowedOrigins }));
+app.use(cors({
+  origin: allowedOrigins,
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+}));
 app.use(express.json());
 
 // DB connection per request (cached, so it reuses the connection on Vercel)
